@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Formulario | Planify{% endblock %}
+
+{% block content %}
+
+<section class="bienvenida">
+    <div>
+        <p class="subtitulo">UN PASO A LA VEZ ♡</p>
+        <h1>
+            {% if tarea %}
+                Editar tarea
+            {% else %}
+                Nueva tarea
+            {% endif %}
+        </h1>
+        <p>Organiza tus actividades.</p>
+    </div>
+</section>
+
+<form class="formulario" method="POST">
+
+    <div class="campo">
+        <label>Nombre de la tarea *</label>
+        <input type="text" name="nombre" maxlength="100" required
+               placeholder="Ej. Estudiar para el examen"
+               value="{{ tarea.nombre if tarea else '' }}">
+    </div>
+
+    <div class="campo">
+        <label>Descripción *</label>
+        <textarea name="descripcion" maxlength="300" required
+                  placeholder="Describe lo que debes hacer...">{{ tarea.descripcion if tarea else '' }}</textarea>
+    </div>
+
+    <div class="campo">
+        <label>Categoría *</label>
+        <select name="categoria_id" required>
+            <option value="">Selecciona una categoría</option>
+            {% for categoria in categorias %}
+                <option value="{{ categoria.id }}"
+                    {% if tarea and tarea.categoria_id == categoria.id %}selected{% endif %}>
+                    {{ categoria.nombre }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="campo">
+        <label>Fecha de vencimiento *</label>
+        <input type="date" name="fecha" required
+               value="{{ tarea.fecha.isoformat() if tarea and tarea.fecha else '' }}">
+    </div>
+
+    <div class="acciones">
+        <button type="submit" class="boton">
+            Guardar tarea
+        </button>
+
+        <a href="{{ url_for('listar') }}" class="boton cancelar">
+            Cancelar
+        </a>
+    </div>
+
+    <small>* Campos obligatorios</small>
+
+</form>
+
+{% endblock %}

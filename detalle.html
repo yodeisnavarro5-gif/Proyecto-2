@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de tarea | Planify{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('listar') }}" class="volver">
+    ← Volver a mis tareas
+</a>
+
+<section class="detalle">
+
+    <div class="detalle-icono">
+        ♡
+    </div>
+
+    <p class="subtitulo">DETALLES DE TU TAREA</p>
+
+    <h1>{{ tarea.nombre }}</h1>
+
+    <span class="categoria">
+        {{ tarea.categoria.nombre }}
+    </span>
+
+    <div class="informacion">
+        <h3>Descripción</h3>
+        <p>{{ tarea.descripcion }}</p>
+    </div>
+
+    <div class="informacion">
+        <h3>Fecha de vencimiento</h3>
+        <p>{{ tarea.fecha.strftime('%d/%m/%Y') }}</p>
+    </div>
+
+    <div class="informacion">
+        <h3>Estado</h3>
+        <p>{{ tarea.estado }}</p>
+    </div>
+
+    <div class="acciones">
+
+        <a href="{{ url_for('actualizar', id=tarea.id) }}"
+           class="boton">
+            Editar tarea
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('completar', id=tarea.id) }}">
+
+            <button type="submit" class="boton cancelar">
+                {% if tarea.estado == "Pendiente" %}
+                    Marcar como completada
+                {% else %}
+                    Marcar como pendiente
+                {% endif %}
+            </button>
+
+        </form>
+
+        <form method="POST"
+              action="{{ url_for('eliminar', id=tarea.id) }}"
+              onsubmit="return confirm('¿Estás segura de eliminar esta tarea?');">
+
+            <button type="submit" class="boton eliminar">
+                Eliminar tarea
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio | Planify{% endblock %}
+
+{% block content %}
+
+<section class="bienvenida">
+    <div>
+        <h1>¡Hola! 💜</h1>
+        <p>Organiza tus tareas de una manera sencilla.</p>
+    </div>
+</section>
+
+<section class="encabezado-tareas">
+    <h2>Mis tareas</h2>
+
+    <a href="{{ url_for('crear') }}" class="boton">
+        + Nueva tarea
+    </a>
+</section>
+
+<section class="contenedor-tareas">
+
+    {% if tareas %}
+
+        {% for tarea in tareas %}
+
+            <div class="tarjeta">
+
+                <h3>{{ tarea.nombre }}</h3>
+
+                <p>{{ tarea.descripcion }}</p>
+
+                <span class="categoria">
+                    {{ tarea.categoria.nombre }}
+                </span>
+
+                <span class="estado">
+                    {{ tarea.estado }}
+                </span>
+
+                <p class="fecha-tarea">
+                    🗓 {{ tarea.fecha.strftime('%Y-%m-%d') }}
+                </p>
+
+                <div class="acciones-tarea">
+
+                    <a href="{{ url_for('detalle', id=tarea.id) }}"
+                       class="btn-ver">
+                        Ver
+                    </a>
+
+                    <a href="{{ url_for('actualizar', id=tarea.id) }}"
+                       class="btn-editar">
+                        Editar
+                    </a>
+
+                    <form action="{{ url_for('eliminar', id=tarea.id) }}"
+                          method="POST"
+                          onsubmit="return confirm('¿Eliminar esta tarea?');">
+
+                        <button type="submit" class="btn-eliminar">
+                            Eliminar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="vacio">
+            <h2>Aún no tienes tareas ♡</h2>
+            <p>Agrega tu primera tarea para comenzar.</p>
+
+            <a href="{{ url_for('crear') }}" class="boton">
+                + Nueva tarea
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Planify{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div>
+            <div class="logo">
+                <div class="logo-icon">✓</div>
+                <h2>Planify</h2>
+                <p>Organiza · Planifica · Logra</p>
+            </div>
+
+            <nav class="menu">
+                <a href="{{ url_for('listar') }}" class="menu-link">
+                    <span>⌂</span> Inicio
+                </a>
+
+                <a href="{{ url_for('crear') }}" class="menu-link">
+                    <span>＋</span> Nueva tarea
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            Organiza<br>
+            Planifica<br>
+            Cumple ♡
+        </div>
+
+    </aside>
+
+    <div class="contenido-principal">
+
+        <header class="topbar">
+
+            <div class="busqueda">
+                <span>⌕</span>
+                <input type="text" placeholder="Buscar tareas...">
+            </div>
+
+            <div class="perfil">PF</div>
+
+        </header>
+
+        <main class="contenido">
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% if mensajes %}
+                    {% for categoria, mensaje in mensajes %}
+                        <div class="mensaje {{ categoria }}">
+                            {{ mensaje }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>
